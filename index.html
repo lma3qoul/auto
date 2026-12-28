@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TiqaPro Auto • Location de Voitures & Flotte Premium au Maroc</title>
+  <meta name="description" content="Réservez votre véhicule au Maroc en quelques clics. Calculateur de tarifs en temps réel, livraison aéroport et villes, confirmation instantanée WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090D16;
+      --bg-surface: #FFFFFF;
+      --bg-alt: #F8FAFC;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --primary: #FF5A00;
+      --primary-hover: #E04F00;
+      --accent-blue: #1E293B;
+      --emerald: #059669;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --shadow-float: 0 20px 40px -15px rgba(9, 13, 22, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background-color: var(--bg-alt);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-lang {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-wa-top {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-wa-top:hover { background: var(--primary-hover); }
+
+    /* Hero + Sixt-style Booking Engine */
+    .hero {
+      background: linear-gradient(135deg, #090D16 0%, #161F33 100%);
+      color: #fff;
+      padding: 64px 0 110px;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 90, 0, 0.14);
+      border: 1px solid rgba(255, 90, 0, 0.35);
+      color: #FF8C4D;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: #94A3B8;
+      font-size: 1.02rem;
+      max-width: 600px;
+    }
+
+    /* Booking Bar */
+    .booking-engine-wrap {
+      margin-top: -72px;
+      position: relative;
+      z-index: 20;
+    }
+    .booking-engine {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 0.9fr;
+      gap: 16px;
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .field-input {
+      width: 100%;
+      height: 46px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #F8FAFC;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .duration-pill {
+      height: 46px;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      color: #C2410C;
+      font-size: 0.95rem;
+    }
+
+    /* Fleet Section */
+    .fleet-sec { padding: 56px 0 80px; }
+    .fleet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .fleet-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: #fff;
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .car-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .car-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.14);
+    }
+    .car-visual {
+      background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%);
+      padding: 22px 20px 14px;
+      position: relative;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .car-cat {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    html[dir="rtl"] .car-cat { left: auto; right: 14px; }
+    .car-avail {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #ECFDF5;
+      color: var(--emerald);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    html[dir="rtl"] .car-avail { right: auto; left: 14px; }
+
+    .car-svg-box {
+      height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .car-body { padding: 20px; }
+    .car-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .car-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 12px;
+      background: #F8FAFC;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .spec-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .spec-item svg { color: var(--text-muted); flex-shrink: 0; }
+
+    .price-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .day-rate {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .day-rate strong {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      font-weight: 800;
+    }
+    .total-calc {
+      text-align: right;
+    }
+    html[dir="rtl"] .total-calc { text-align: left; }
+    .total-calc span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .total-calc strong {
+      font-size: 1.12rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .btn-book {
+      width: 100%;
+      height: 44px;
+      background: var(--bg-dark);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .btn-book:hover { background: var(--primary); }
+
+    /* Trust Guarantees */
+    .trust-sec {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .trust-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .trust-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: #FFF7ED;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .trust-item h3 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+    .trust-item p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { font-size: 1.2rem; font-weight: 800; }
+    .close-btn {
+      background: #F1F5F9;
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .recap-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 6px;
+    }
+    .recap-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .modal-inputs {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: #94A3B8;
+      padding: 46px 0 28px;
+      font-size: 0.86rem;
+    }
+    .foot-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .foot-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 960px) {
+      .booking-engine { grid-template-columns: 1fr 1fr; }
+      .fleet-grid, .trust-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .booking-engine { grid-template-columns: 1fr; }
+      .fleet-grid, .trust-grid { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 96px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <span class="brand-badge">AUTO</span>
+        <span>TiqaPro<span style="color:#FF5A00;">.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#fleet" data-i18n="nav_fleet">Notre Flotte</a>
+        <a href="#guarantees" data-i18n="nav_guarantees">Conditions & Services</a>
+        <a href="https://tiqapro.com" target="_blank" data-i18n="nav_agency">Solution Agence</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-lang" id="langBtn" onclick="toggleLang()">العربية</button>
+        <a href="https://wa.me/212600044893" target="_blank" class="btn-wa-top" data-i18n="nav_wa">Assistance 24/7</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag" data-i18n="hero_tag">DÉMO OFFICIELLE • SYSTÈME DE RÉSERVATION AUTO</div>
+      <h1 data-i18n="hero_title">Louez votre véhicule en toute liberté partout au Maroc.</h1>
+      <p data-i18n="hero_sub">Sélectionnez vos dates et votre ville de départ : le tarif total se calcule automatiquement en temps réel avec confirmation immédiate sur WhatsApp.</p>
+    </div>
+  </section>
+
+  <div class="container booking-engine-wrap">
+    <div class="booking-engine">
+      <div class="field-group">
+        <label class="field-label" data-i18n="lbl_city">Lieu de prise en charge</label>
+        <select id="pickupCity" class="field-input" onchange="recalculateAll()">
+          <option value="Aéroport Agadir Al Massira">Aéroport Agadir Al Massira</option>
+          <option value="Oulad Teima Centre">Oulad Teima Centre</option>
+          <option value="Inezgane / Agadir Ville">Inezgane / Agadir Ville</option>
+          <option value="Aéroport Marrakech Menara">Aéroport Marrakech Menara</option>
+          <option value="Aéroport Casablanca Mohammed V">Aéroport Casablanca Mohammed V</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" data-i18n="lbl_start">Date de départ</label>
+        <input type="date" id="startDate" class="field-input" onchange="recalculateAll()" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" data-i18n="lbl_end">Date de retour</label>
+        <input type="date" id="endDate" class="field-input" onchange="recalculateAll()" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" data-i18n="lbl_dur">Durée estimée</label>
+        <div class="duration-pill" id="daysBadge">3 Jours</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="fleet-sec" id="fleet">
+    <div class="container">
+      <div class="fleet-head">
+        <h2 data-i18n="fleet_title">Véhicules disponibles</h2>
+        <div class="filter-tabs" id="catTabs">
+          <button class="tab-btn active" onclick="filterFleet('all', this)" data-i18n="tab_all">Tous (6)</button>
+          <button class="tab-btn" onclick="filterFleet('citadine', this)" data-i18n="tab_eco">Citadine & Éco</button>
+          <button class="tab-btn" onclick="filterFleet('suv', this)" data-i18n="tab_suv">SUV & 4x4</button>
+          <button class="tab-btn" onclick="filterFleet('berline', this)" data-i18n="tab_lux">Berline & Confort</button>
+        </div>
+      </div>
+
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <section class="trust-sec" id="guarantees">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div>
+            <h3 data-i18n="g1_t">Assurance Tous Risques</h3>
+            <p data-i18n="g1_d">Tous nos véhicules incluent une couverture complète et une assistance routière 24h/24 sur tout le territoire.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div>
+            <h3 data-i18n="g2_t">Livraison Ponctuelle</h3>
+            <p data-i18n="g2_d">Remise des clés directement à votre arrivée à l'aéroport, à votre hôtel ou en agence sans attente.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+          </div>
+          <div>
+            <h3 data-i18n="g3_t">Tarifs Transparents</h3>
+            <p data-i18n="g3_d">Aucun frais caché. Kilométrage illimité dès 3 jours de location et deuxième conducteur offert.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-flex">
+        <div>
+          <div style="color:#fff; font-weight:800; font-size:1.1rem; margin-bottom:6px;">TiqaPro Auto • Modèle de Démonstration</div>
+          <p style="max-width:440px;" data-i18n="foot_note">Ce système de réservation interactif est conçu sur mesure par TiqaPro Digital (المعقول ديجيتال) pour les agences de location de voitures au Maroc.</p>
+        </div>
+        <div>
+          <div style="color:#fff; font-weight:700; margin-bottom:6px;" data-i18n="foot_agency">Vous dirigez une agence de location ?</div>
+          <div>Commandez votre plateforme personnalisée : <span dir="ltr" style="color:#fff; font-weight:700;">+212 600 044 893</span></div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 TiqaPro Digital • المعقول ديجيتال</span>
+        <span dir="ltr">auto.tiqapro.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="mod_title">Finaliser la réservation</h3>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="recap-card" id="recapDetails"></div>
+
+      <div class="modal-inputs">
+        <input type="text" id="clientName" class="field-input" placeholder="Votre nom complet / الاسم الكامل" />
+        <input type="tel" id="clientPhone" class="field-input" placeholder="Téléphone WhatsApp (ex: 06...)" />
+      </div>
+
+      <button class="btn-book" style="background:#059669;" onclick="confirmWhatsApp()" data-i18n="mod_send">
+        Envoyer la demande sur WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let lang = 'fr';
+    let currentFilter = 'all';
+    let rentalDays = 3;
+    let activeCar = null;
+
+    const fleetData = [
+      {
+        id: 'clio5',
+        name: 'Renault Clio 5',
+        subFr: 'Modèle 2024 • Économique & Agile',
+        subAr: 'موديل 2024 • اقتصادية وعملية',
+        cat: 'citadine',
+        catLabelFr: 'Citadine',
+        catLabelAr: 'اقتصادية',
+        fuel: 'Diesel',
+        gearFr: 'Manuelle',
+        gearAr: 'يدوية',
+        seats: 5,
+        price: 250,
+        color: '#2563EB'
+      },
+      {
+        id: 'duster',
+        name: 'Dacia Duster 4x2',
+        subFr: 'Modèle 2024 • Robuste & Spacieux',
+        subAr: 'موديل 2024 • عائلية ومريحة',
+        cat: 'suv',
+        catLabelFr: 'SUV',
+        catLabelAr: 'عائلية SUV',
+        fuel: 'Diesel',
+        gearFr: 'Manuelle',
+        gearAr: 'يدوية',
+        seats: 5,
+        price: 350,
+        color: '#EA580C'
+      },
+      {
+        id: 'peugeot208',
+        name: 'Peugeot 208 GT',
+        subFr: 'Modèle 2025 • Boîte Automatique',
+        subAr: 'موديل 2025 • علبة أوتوماتيكية',
+        cat: 'citadine',
+        catLabelFr: 'Citadine',
+        catLabelAr: 'اقتصادية',
+        fuel: 'Diesel',
+        gearFr: 'Automatique',
+        gearAr: 'أوتوماتيك',
+        seats: 5,
+        price: 300,
+        color: '#EAB308'
+      },
+      {
+        id: 'tucson',
+        name: 'Hyundai Tucson',
+        subFr: 'Modèle 2024 • Confort Haut de Gamme',
+        subAr: 'موديل 2024 • فخامة وراحة عالية',
+        cat: 'suv',
+        catLabelFr: 'SUV Premium',
+        catLabelAr: 'SUV فاخرة',
+        fuel: 'Diesel',
+        gearFr: 'Automatique',
+        gearAr: 'أوتوماتيك',
+        seats: 5,
+        price: 550,
+        color: '#0F172A'
+      },
+      {
+        id: 'golf8',
+        name: 'Volkswagen Golf 8',
+        subFr: 'Modèle 2024 • Technologie & Style',
+        subAr: 'موديل 2024 • تقنية وأداء رياضي',
+        cat: 'berline',
+        catLabelFr: 'Berline',
+        catLabelAr: 'سيدان',
+        fuel: 'Diesel',
+        gearFr: 'Automatique',
+        gearAr: 'أوتوماتيك',
+        seats: 5,
+        price: 500,
+        color: '#334155'
+      },
+      {
+        id: 'troc',
+        name: 'Volkswagen T-Roc',
+        subFr: 'Modèle 2025 • Édition Limitée',
+        subAr: 'موديل 2025 • إصدار حديث ومميز',
+        cat: 'berline',
+        catLabelFr: 'Crossover',
+        catLabelAr: 'كروس أوفر',
+        fuel: 'Diesel',
+        gearFr: 'Automatique',
+        gearAr: 'أوتوماتيك',
+        seats: 5,
+        price: 480,
+        color: '#0284C7'
+      }
+    ];
+
+    const i18n = {
+      fr: {
+        nav_fleet: "Notre Flotte",
+        nav_guarantees: "Conditions & Services",
+        nav_agency: "Solution Agence",
+        nav_wa: "Assistance 24/7",
+        hero_tag: "DÉMO OFFICIELLE • SYSTÈME DE RÉSERVATION AUTO",
+        hero_title: "Louez votre véhicule en toute liberté partout au Maroc.",
+        hero_sub: "Sélectionnez vos dates et votre ville de départ : le tarif total se calcule automatiquement en temps réel avec confirmation immédiate sur WhatsApp.",
+        lbl_city: "Lieu de prise en charge",
+        lbl_start: "Date de départ",
+        lbl_end: "Date de retour",
+        lbl_dur: "Durée estimée",
+        fleet_title: "Véhicules disponibles",
+        tab_all: "Tous (6)",
+        tab_eco: "Citadine & Éco",
+        tab_suv: "SUV & 4x4",
+        tab_lux: "Berline & Confort",
+        avail: "Disponible",
+        per_day: "/ jour",
+        total_for: "Total pour",
+        days_word: "jours",
+        day_word: "jour",
+        book_btn: "Réserver ce véhicule",
+        g1_t: "Assurance Tous Risques",
+        g1_d: "Tous nos véhicules incluent une couverture complète et une assistance routière 24h/24 sur tout le territoire.",
+        g2_t: "Livraison Ponctuelle",
+        g2_d: "Remise des clés directement à votre arrivée à l'aéroport, à votre hôtel ou en agence sans attente.",
+        g3_t: "Tarifs Transparents",
+        g3_d: "Aucun frais caché. Kilométrage illimité dès 3 jours de location et deuxième conducteur offert.",
+        foot_note: "Ce système de réservation interactif est conçu sur mesure par TiqaPro Digital (المعقول ديجيتال) pour les agences de location de voitures au Maroc.",
+        foot_agency: "Vous dirigez une agence de location ?",
+        mod_title: "Finaliser la réservation",
+        mod_send: "Envoyer la demande sur WhatsApp",
+        clim: "Climatisée"
+      },
+      ar: {
+        nav_fleet: "أسطول السيارات",
+        nav_guarantees: "الشروط والضمانات",
+        nav_agency: "اطلب موقعاً لوكالتك",
+        nav_wa: "مساعدة 24/7",
+        hero_tag: "نموذج حي • نظام حجز وكالات كراء السيارات",
+        hero_title: "اكترِ سيارتك بكل حرية وأمان في جميع مدن المغرب.",
+        hero_sub: "اختر مدينة التسليم وتاريخ الانطلاق والعودة: يقوم النظام بحساب المبلغ الإجمالي تلقائياً مع تأكيد فوري عبر واتساب.",
+        lbl_city: "مدينة أو مطار الاستلام",
+        lbl_start: "تاريخ الاستلام",
+        lbl_end: "تاريخ الإرجاع",
+        lbl_dur: "مدة الكراء",
+        fleet_title: "السيارات المتوفرة حالياً",
+        tab_all: "الكل (6)",
+        tab_eco: "اقتصادية",
+        tab_suv: "عائلية SUV",
+        tab_lux: "فخمة ومريحة",
+        avail: "متوفرة",
+        per_day: "/ لليوم",
+        total_for: "المجموع لـ",
+        days_word: "أيام",
+        day_word: "يوم",
+        book_btn: "احجز هذه السيارة الآن",
+        g1_t: "تأمين شامل ومساعدة",
+        g1_d: "جميع سياراتنا مؤمنة بالكامل مع خدمة المساعدة على الطريق 24/24 ساعة في كافة المدن.",
+        g2_t: "تسليم دقيق في الموعد",
+        g2_d: "تسليم المفاتيح مباشرة في المطار أو الفندق أو مقر الوكالة بدون أي انتظار.",
+        g3_t: "أسعار واضحة وشفافة",
+        g3_d: "بدون مصاريف خفية، كيلومتراج غير محدود ابتداءً من 3 أيام وسائق ثانٍ مجاناً.",
+        foot_note: "هذا النظام التفاعلي مُصمم هندسياً من طرف المعقول ديجيتال (TiqaPro) لوكالات كراء السيارات بالمغرب.",
+        foot_agency: "هل تملك وكالة لكراء السيارات؟",
+        mod_title: "تأكيد طلب الحجز",
+        mod_send: "إرسال الحجز عبر واتساب",
+        clim: "مكيّفة"
+      }
+    };
+
+    function initDates() {
+      const today = new Date();
+      const d1 = new Date(today);
+      d1.setDate(today.getDate() + 1);
+      const d2 = new Date(today);
+      d2.setDate(today.getDate() + 4);
+
+      document.getElementById('startDate').value = d1.toISOString().split('T')[0];
+      document.getElementById('endDate').value = d2.toISOString().split('T')[0];
+      recalculateAll();
+    }
+
+    function recalculateAll() {
+      const s = new Date(document.getElementById('startDate').value);
+      const e = new Date(document.getElementById('endDate').value);
+      const diff = Math.ceil((e - s) / (1000 * 60 * 60 * 24));
+      rentalDays = diff > 0 ? diff : 1;
+
+      const unit = lang === 'fr' ? (rentalDays > 1 ? 'Jours' : 'Jour') : (rentalDays > 1 ? 'أيام' : 'يوم');
+      document.getElementById('daysBadge').textContent = `${rentalDays} ${unit}`;
+      renderFleet();
+    }
+
+    function getCarSilhouette(color) {
+      return `<svg width="210" height="84" viewBox="0 0 240 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="120" cy="84" rx="102" ry="7" fill="#CBD5E1" fill-opacity="0.55"/>
+        <path d="M26 56L44 30C49 23 57 19 66 19H146C156 19 165 24 171 32L192 52L214 56C220 57 224 62 224 68V73C224 76 221 79 218 79H22C18 79 16 76 16 73V65C16 60 20 57 26 56Z" fill="${color}"/>
+        <path d="M55 32L68 23H143C150 23 156 26 161 32L173 46H48L55 32Z" fill="#0F172A" fill-opacity="0.82"/>
+        <circle cx="62" cy="77" r="15" fill="#0F172A"/>
+        <circle cx="62" cy="77" r="7" fill="#94A3B8"/>
+        <circle cx="182" cy="77" r="15" fill="#0F172A"/>
+        <circle cx="182" cy="77" r="7" fill="#94A3B8"/>
+      </svg>`;
+    }
+
+    function renderFleet() {
+      const grid = document.getElementById('fleetGrid');
+      const t = i18n[lang];
+      const items = currentFilter === 'all' ? fleetData : fleetData.filter(c => c.cat === currentFilter);
+
+      grid.innerHTML = items.map(car => {
+        const total = car.price * rentalDays;
+        const dWord = rentalDays > 1 ? t.days_word : t.day_word;
+        return `
+          <div class="car-card">
+            <div>
+              <div class="car-visual">
+                <span class="car-cat">${lang === 'fr' ? car.catLabelFr : car.catLabelAr}</span>
+                <span class="car-avail">${t.avail}</span>
+                <div class="car-svg-box">${getCarSilhouette(car.color)}</div>
+              </div>
+              <div class="car-body">
+                <div class="car-title">${car.name}</div>
+                <div class="car-sub">${lang === 'fr' ? car.subFr : car.subAr}</div>
+
+                <div class="specs-grid">
+                  <div class="spec-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path><path d="M15 10h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9l-3-3"></path></svg>
+                    <span>${car.fuel}</span>
+                  </div>
+                  <div class="spec-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>${lang === 'fr' ? car.gearFr : car.gearAr}</span>
+                  </div>
+                  <div class="spec-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                    <span>${car.seats} Places</span>
+                  </div>
+                  <div class="spec-item">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"></path></svg>
+                    <span>${t.clim}</span>
+                  </div>
+                </div>
+
+                <div class="price-row">
+                  <div class="day-rate"><strong>${car.price} DH</strong> ${t.per_day}</div>
+                  <div class="total-calc">
+                    <span>${t.total_for} ${rentalDays} ${dWord}</span>
+                    <strong>${total} DH</strong>
+                  </div>
+                </div>
+
+                <button class="btn-book" onclick="openBooking('${car.id}')">${t.book_btn}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterFleet(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFleet();
+    }
+
+    function openBooking(id) {
+      activeCar = fleetData.find(c => c.id === id);
+      const city = document.getElementById('pickupCity').value;
+      const sDate = document.getElementById('startDate').value;
+      const eDate = document.getElementById('endDate').value;
+      const total = activeCar.price * rentalDays;
+
+      document.getElementById('recapDetails').innerHTML = `
+        <div class="recap-row"><span>Véhicule :</span><strong>${activeCar.name}</strong></div>
+        <div class="recap-row"><span>Lieu :</span><strong>${city}</strong></div>
+        <div class="recap-row"><span>Période :</span><strong>${sDate} → ${eDate} (${rentalDays}j)</strong></div>
+        <div class="recap-row" style="border-top:1px solid #E2E8F0; padding-top:6px; margin-top:4px;">
+          <span>Total estimé :</span><strong style="color:#FF5A00; font-size:1rem;">${total} DH</strong>
+        </div>
+      `;
+      document.getElementById('bookingModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('open');
+    }
+
+    function confirmWhatsApp() {
+      if (!activeCar) return;
+      const city = document.getElementById('pickupCity').value;
+      const sDate = document.getElementById('startDate').value;
+      const eDate = document.getElementById('endDate').value;
+      const cName = document.getElementById('clientName').value.trim() || 'Client';
+      const cPhone = document.getElementById('clientPhone').value.trim() || '-';
+      const total = activeCar.price * rentalDays;
+
+      const text = `Bonjour, je souhaite réserver ce véhicule :
+` +
+        `• Véhicule : *${activeCar.name}*
+` +
+        `• Lieu : ${city}
+` +
+        `• Dates : Du ${sDate} au ${eDate} (${rentalDays} jours)
+` +
+        `• Total estimé : *${total} DH*
+` +
+        `• Client : ${cName} (${cPhone})`;
+
+      window.open(`https://wa.me/212600044893?text=${encodeURIComponent(text)}`, '_blank');
+      closeModal();
+    }
+
+    function toggleLang() {
+      lang = lang === 'fr' ? 'ar' : 'fr';
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.getElementById('langBtn').textContent = lang === 'fr' ? 'العربية' : 'Français';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      recalculateAll();
+    }
+
+    initDates();
+  </script>
+</body>
+</html>
